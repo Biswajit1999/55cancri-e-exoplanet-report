@@ -7,11 +7,7 @@
 
 
 
-<p align="center">
-  <img src="images/thumbnail.png" alt="Artist's concept of 55 Cancri e" width="360">
-</p>
-
-<p align="center"><em>AI-generated artist's concept — not a real photograph. See the report for actual Spitzer/IRAC data.</em></p>
+**Analysis figure:** [Quantitative observational-analysis diagnostic](figures/55cnce_dayside_variability.png).
 
 A lava world on a 17.7-hour orbit, hot enough to keep its dayside
 molten. This repo converts two Spitzer occultation-depth measurements,
