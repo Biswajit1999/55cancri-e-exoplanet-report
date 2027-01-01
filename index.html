@@ -194,24 +194,38 @@ footer a:hover { color: var(--accent); }
   "image": "https://biswajit1999.github.io/55cancri-e-exoplanet-report/figures/55cnce_dayside_variability.png"
 }
   </script>
+<style>
+/* Research-first report: retain existing figures, remove the decorative masthead. */
+.hero.research-masthead{display:block;min-height:0;isolation:auto;overflow:visible;background:none!important;border-bottom:1px solid var(--line,#c9d0d5);padding:2.6rem 0 1.6rem;margin:0;text-align:left;color:var(--text,inherit)}
+.hero.research-masthead::before,.hero.research-masthead::after{display:none!important}
+.hero.research-masthead h1{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:clamp(2.2rem,6vw,4rem);line-height:1.04;letter-spacing:-.04em;margin:.45rem 0 .75rem;color:inherit}
+.hero.research-masthead .scope-line{font-size:.92rem;color:var(--muted,inherit);margin:0;letter-spacing:0;text-transform:none}
+.hero.research-masthead .research-question{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.25rem,3vw,1.8rem);line-height:1.3;margin:0 0 .75rem;color:inherit;font-weight:400}
+.hero.research-masthead .result-lead{font-size:1.05rem;line-height:1.65;max-width:76ch;margin:0;color:inherit}
+#rd-20270101{margin:1.8rem 0 3.2rem;padding:0 0 1.6rem;border-bottom:1px solid var(--line,#c9d0d5);background:none;box-shadow:none;border-radius:0}
+#rd-20270101 h2{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:1.45rem;margin:0 0 .75rem}
+#rd-20270101 .table-scroll{overflow:auto;max-width:100%;margin:1rem 0;border-top:2px solid currentColor;border-bottom:1px solid currentColor}
+#rd-20270101 table{width:100%;border-collapse:collapse;font-size:.88rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+#rd-20270101 th,#rd-20270101 td{text-align:right;padding:.55rem .7rem;border-bottom:1px solid var(--line,#c9d0d5)}
+#rd-20270101 th{font-weight:600;white-space:normal;vertical-align:bottom;background:transparent;color:inherit}
+#rd-20270101 td:first-child,#rd-20270101 th:first-child{text-align:left}
+#rd-20270101 tr:last-child td{border-bottom:0}
+#rd-20270101 .boundary{border-left:3px solid var(--accent,#526b80);padding-left:.9rem;max-width:77ch}
+#rd-20270101 .evidence-links{font-size:.88rem;line-height:1.6;overflow-wrap:anywhere}
+.reveal,.intro{opacity:1!important;transform:none!important;transition:none!important}
+.card,.figure{box-shadow:none!important;transition:none!important}.card:hover,.figure:hover{transform:none!important;box-shadow:none!important}
+@media(max-width:600px){.hero.research-masthead{padding-top:1.7rem}#rd-20270101 th,#rd-20270101 td{padding:.45rem .5rem}}
+</style>
 </head>
 <body>
 <div class="wrap">
-  <header class="hero">
-    <p class="kicker">Exoplanet Atmosphere Report · Spitzer/IRAC 4.5 micron</p>
-    <h1>55 Cancri e</h1>
-    <p class="tagline">A lava world on a 17-hour orbit, hot enough to keep its dayside surface molten. Spitzer occultation measurements split by observing season show a large shift in dayside brightness between 2012 and 2013 — the finding, later confirmed by JWST, that this planet's heat output is not constant.</p>
-    <div class="badges">
-      <span class="badge">Radial-velocity discovered, 2004</span>
-      <span class="badge">NASA Exoplanet Archive parameters</span>
-      <span class="badge">Spitzer occultation depths, 2 seasons (Demory et al. 2016)</span>
-    </div>
-  </header>
+  <header class="hero research-masthead"><p class="scope-line">Spitzer/IRAC 4.5 micron · Biswajit Jana</p><h1>55 Cancri e</h1><p class="research-question">Can a common calibration error erase the seasonal eclipse contrast?</p><p class="result-lead">The observed seasonal eclipse-depth contrast is 129 ppm; conditional significance ranges from 3.03 to 6.96σ across the assumed covariance grid.</p></header>
+<section id="rd-20270101" aria-labelledby="rd-title"><h2 id="rd-title">Numerical evidence</h2><p>Propagate the two reported depth uncertainties under declared correlation scenarios using Var(difference)=s1²+s2²−2ρs1s2.</p><div class="table-scroll" tabindex="0" role="region" aria-label="Numerical evidence table"><table><thead><tr><th scope="col">Assumed ρ</th><th scope="col">Difference (ppm)</th><th scope="col">Error (ppm)</th><th scope="col">Conditional z</th></tr></thead><tbody><tr><th scope="row">-0.5</th><td>129</td><td>42.58</td><td>3.03</td></tr><tr><th scope="row">0</th><td>129</td><td>35</td><td>3.686</td></tr><tr><th scope="row">0.25</th><td>129</td><td>30.51</td><td>4.228</td></tr><tr><th scope="row">0.5</th><td>129</td><td>25.24</td><td>5.111</td></tr><tr><th scope="row">0.75</th><td>129</td><td>18.52</td><td>6.965</td></tr></tbody></table></div><p class="boundary"><strong>Interpretation:</strong> Correlation values are sensitivity assumptions, not measured covariance. The two seasonal aggregate depths are not the full eight-eclipse analysis.</p><p class="evidence-links"><a href="data/spitzer_occultation_depths.csv">Retained input data</a> · <a href="research/rd_20270101.py">Reproduce with Python</a> · Input blob <code>f404cb980d89</code> · Executed 1 January 2027</p></section>
 
   <p class="muted"><a href="figures/55cnce_dayside_variability.png">View the quantitative observational-analysis diagnostic</a>.</p>
 
   <section>
-    <h2>The planet, in numbers</h2>
+    <h2>System parameters</h2>
     <p class="muted">Queried live from the NASA Exoplanet Archive TAP service (<code>pscomppars</code>).</p>
     <table class="params">
       <tr><th>Radius</th><td>1.875 Earth radii</td></tr>
